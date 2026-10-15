@@ -28,11 +28,12 @@ test('debit statement layout with deposit, ATM/debit, and other subtraction sect
   ]], { statementType: 'debit' });
 
   assert.equal(txs.length, 7);
-  assert.equal(sum(txs, 'income').toFixed(2), '2140.00');
+  assert.equal(sum(txs, 'income').toFixed(2), '640.00');
   assert.equal(sum(txs, 'expense').toFixed(2), '39.25');
-  assert.equal(sum(txs, 'transfer').toFixed(2), '3500.00');
+  assert.equal(sum(txs, 'transfer').toFixed(2), '5000.00');
 
   const mobile = txs.find(t => t.description.startsWith('MOBILE PURCHASE'));
   assert.equal(mobile.category, 'Other');
   assert.equal(txs.find(t => t.description.includes('T-MOBILE')).category, 'Utilities & Bills');
+  assert.equal(txs.find(t => t.description.startsWith('BKOFAMERICA MOBILE')).kind, 'transfer');
 });
